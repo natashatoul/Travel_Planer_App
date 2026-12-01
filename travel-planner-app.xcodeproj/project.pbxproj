@@ -21,7 +21,6 @@
 		C446A06230BE0F660087527B /* Exceptions for "travel-planner-app" folder in "travel-planner-app" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Data/apis/Untitled.swift,
 				Info.plist,
 			);
 			target = FA6896372F85AABD0051F80B /* travel-planner-app */;
