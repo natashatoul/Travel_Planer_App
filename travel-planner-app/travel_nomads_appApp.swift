@@ -13,8 +13,8 @@ struct travel_nomads_appApp: App {
     var sharedModelContainer: ModelContainer = {
         // Schemas to enforce data contracts
         let schema = Schema([
-            CalculatorModel.self,
             GeoLocationModel.self,
+            TravelNoteModel.self,
         // MARK: add models here
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
@@ -25,28 +25,28 @@ struct travel_nomads_appApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+    
     // Controllers for data persistence across app
-    @StateObject private var calculatorController: CalculatorController
     @StateObject private var locationController: LocationController
+    @StateObject private var notesController: NotesController
     // MARK: ADD DATA CONTROLLERS HERE
     
-    //  Initialiser for model context and the data container
-    //  wraps the state object with the model context for data access
+    // Initialiser for model context and the data container
+    // wraps the state object with the model context for data access
     init() {
         let context = sharedModelContainer.mainContext
-        _calculatorController = StateObject(wrappedValue: CalculatorController(modelContext: context))
         _locationController = StateObject(wrappedValue: LocationController(modelContext: context))
-          
+        _notesController = StateObject(wrappedValue: NotesController(modelContext: context))
     }
+    
     // Pass data to views with @EnvironmentObject
     var body: some Scene {
         WindowGroup {
-            //  Environments passes controller functions to views and take dependencies in params
-            //   ModelContainer provides access to data across views and view models
+            // Environments passes controller functions to views and take dependencies in params
+            // ModelContainer provides access to data across views and view models
             ContentView()
-                .environmentObject(calculatorController)
                 .environmentObject(locationController)
-            
+                .environmentObject(notesController)
         }
         .modelContainer(sharedModelContainer)
     }

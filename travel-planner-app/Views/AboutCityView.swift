@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-
+import MapKit
 
 @MainActor
 @Observable
@@ -39,7 +39,6 @@ class ForexViewModel {
         }
     }
 
-//MARK: About City View
 struct AboutCityView: View {
     let city: GeoLocationModel
     
@@ -48,6 +47,7 @@ struct AboutCityView: View {
     @State private var weatherVM = WeatherViewModel()
     @State private var wikiVM = WikipediaViewModel()
     @State private var forexVM = ForexViewModel()
+    @State private var cityTimeZone: TimeZone?
     
     private let targetCurrency = "EUR"
     
@@ -59,8 +59,6 @@ struct AboutCityView: View {
                 timeAndCurrencyView
                 
                 weatherDetailsView
-                
-                // Description from Wiki
                 if let extract = wikiVM.cityInfo?.extract {
                     Text(extract)
                         .font(.body)
@@ -87,12 +85,28 @@ struct AboutCityView: View {
             }
         }
         .task {
+            await loadCityTimeZone()
             await weatherVM.fetchWeather(for: city.locationName)
             await wikiVM.fetchCityInfo(for: city.locationName)
             await forexVM.fetchRates()
         }
     }
-    // MARK: - City Image
+    
+    private func loadCityTimeZone() async {
+        let coordinate = CLLocationCoordinate2D(latitude: city.latitude, longitude: city.longitude)
+        guard let request = MKReverseGeocodingRequest(location: CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)) else {
+            return
+        }
+
+        do {
+            let mapItems = try await request.mapItems
+            if let zone = mapItems.first?.timeZone {
+                cityTimeZone = zone
+            }
+        } catch {
+        }
+    }
+
     private var headerImageView: some View {
         Group {
             if let urlStr = city.thumbnailURLString ?? wikiVM.cityInfo?.thumbnail?.source,
@@ -113,8 +127,7 @@ struct AboutCityView: View {
         }
         .frame(height: 220)
     }
-    
-    // MARK: - Time and Currency
+
     @ViewBuilder
     private var timeAndCurrencyView: some View {
         HStack(spacing: 16) {
@@ -132,7 +145,6 @@ struct AboutCityView: View {
             
             Divider()
                 .frame(height: 20)
-            // Currency
             VStack(alignment: .leading, spacing: 4) {
                 Text("Exchange rate")
                     .font(.caption)
@@ -172,11 +184,11 @@ struct AboutCityView: View {
         let formatter = DateFormatter()
         formatter.timeStyle = .short
         formatter.dateStyle = .none
-        // В будущем можно определить часовой пояс по координатам
+        formatter.timeZone = cityTimeZone ?? .current
         return formatter.string(from: Date())
     }
     
-    // MARK: - Секция с погодой
+
     @ViewBuilder
     private var weatherDetailsView: some View {
         if let weather = weatherVM.weather {

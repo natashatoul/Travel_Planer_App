@@ -11,30 +11,20 @@ import MapKit
 import CoreLocation
 import Combine
 
-// USAGE: View map, search for cities and mark points of interest
-// Debugging with Claude - marked where used
-
 @MainActor
 class GeoLocationViewModel: ObservableObject {
-    //    MARK: local state variables
-    // General Map - search and save city locations
     @Published var geoLocation: [GeoLocationModel] = []
     @Published var mapRegion: MKCoordinateRegion
     @Published var searchResults: [GeoLocationModel] = []
-    // POIs - 5 suggested (preset) and others can be added and marked
     @Published var markedPOIs: [GeoLocationModel] = []
     @Published private(set) var presetPOIs: [GeoLocationModel] = []
     @Published var discoveredPOIs: [GeoLocationModel] = []
     @Published var currentCitySavedPOIs: [GeoLocationModel] = []
-    // Local state vars not to be saved in Swift Data or DBs
     @Published var isSearching = false
     @Published var errorMessage: String?
-    
-    // MARK: Intialise the controller with default location (central London)
     private var controller: LocationController
     init(controller: LocationController) {
         self.controller = controller
-        // Initialise to London coordinates - single source of truth for default location
         let londonCoordinate = CLLocationCoordinate2D(latitude: 51.5074, longitude: -0.1278)
         self.mapRegion = MKCoordinateRegion(
             center: londonCoordinate,
@@ -42,38 +32,25 @@ class GeoLocationViewModel: ObservableObject {
             longitudinalMeters: 1000
         )
     }
-    
-    // MARK: Business logic - functions that update local state
-    // Search for cities on the search bar
     func searchLocations(query: String) async {
         guard !query.isEmpty else {
             geoLocation = []
             return
         }
-        // Change based on ui
         isSearching = true
         geoLocation = [] // clean old search
         errorMessage = nil
         
         let searchRequest = MKLocalSearch.Request()
         searchRequest.naturalLanguageQuery = query
-        // Map initialised to London but local UI
-        // requires region to change when user types Paris, Rome etc
-        // This is commented out to prevent this blocking behaviour (Claude)
-        // searchRequest.region = mapRegion
-        
-        
-        // global search - worldwide
         searchRequest.region = MKCoordinateRegion(
                 center: CLLocationCoordinate2D(latitude: 0, longitude: 0),
                 span: MKCoordinateSpan(latitudeDelta: 180, longitudeDelta: 360)
             )
         
         let search = MKLocalSearch(request: searchRequest)
-        // Async call to Mapkit API
         do {
             let response = try await search.start()
-            // Convert search results using the modern MKMapItem location API
             geoLocation = response.mapItems.compactMap { item in
                 let coordinate = item.location.coordinate
                 guard CLLocationCoordinate2DIsValid(coordinate) else { return nil }
@@ -84,8 +61,6 @@ class GeoLocationViewModel: ObservableObject {
                     locationType: .city
                 )
             }
-            
-            // Zoom to first result if available
             if let firstResult = geoLocation.first {
                 centerMap(on: firstResult)
             }
@@ -95,12 +70,8 @@ class GeoLocationViewModel: ObservableObject {
             geoLocation = []
             errorMessage = "Search failed: \(error.localizedDescription)"
         }
-        
-        // Set back to false as user completes search on pressing enter
         isSearching = false
     }
-    
-    // Method to mark the centre of the city searched and search 1km distance
     func centerMap(on location: GeoLocationModel) {
         mapRegion = MKCoordinateRegion(
             center: CLLocationCoordinate2D(latitude: location.latitude, longitude: location.longitude),
@@ -108,8 +79,6 @@ class GeoLocationViewModel: ObservableObject {
             longitudinalMeters: 1000
         )
     }
-    
-    // Update local state to save the location and navigate to the next page
     func saveLocation(_ location: GeoLocationModel) {
         controller.saveLocation(location)
     }
@@ -125,57 +94,29 @@ class GeoLocationViewModel: ObservableObject {
     func deleteLocation(_ location: GeoLocationModel) {
         controller.deleteLocation(location)
     }
-    // MARK: Places of interest (POIs) business logic functions
     
-    // Once city is chosen, mark places of interest
     func reloadCurrentCityPOIs(for city: GeoLocationModel) {
         currentCitySavedPOIs = controller.savedLocations.filter {
             $0.parentCity?.id == city.id && $0.locationType == .poi
         }
-        // Load saved POIs into markedPOIs to show on map
-//        markedPOIs = currentCitySavedPOIs
-//        print("[DEBUG] Loaded \(markedPOIs.count) saved POIs into markedPOIs for display")
     }
-    
-    // Check if a POI is saved
+
     func isPOISaved(_ poi: GeoLocationModel) -> Bool {
         controller.isSaved(poi)
     }
-    
-    // Save a POI under a city
-//    func savePOI(_ poi: GeoLocationModel, underCity city: GeoLocationModel) {
-//        // POI should already have correct locationType and parentCity from creation
-//        let alreadySaved = currentCitySavedPOIs.contains {
-//            $0.locationName == poi.locationName
-//        }
-//        guard !alreadySaved else {
-//            print("[DEBUG] POI '\(poi.locationName)' already saved, skipping")
-//            return
-//        }
-//        
-//        if !controller.isSaved(city) {
-//            controller.saveLocation(city)
-//        }
-//        poi.locationType = .poi
-//        poi.parentCity = city
-//        controller.saveLocation(poi)
-//        reloadCurrentCityPOIs(for: city)
-//    }
+
     func savePOI(_ poi: GeoLocationModel, underCity city: GeoLocationModel) {
-        // POI should already have correct locationType and parentCity from creation
         controller.saveLocation(poi)
         reloadCurrentCityPOIs(for: city)
     }
-    
-    // Delete a POI
+
     func deletePOI(_ poi: GeoLocationModel) {
         controller.deleteLocation(poi)
         if let city = poi.parentCity {
             reloadCurrentCityPOIs(for: city)
         }
     }
-    
-    // Discover preset POIs (max 5, unique in a 1km radius)
+
     func discoverPOIs(for city: GeoLocationModel) async {
         mapRegion = MKCoordinateRegion(
             center: CLLocationCoordinate2D(latitude: city.latitude, longitude: city.longitude),
@@ -200,7 +141,6 @@ class GeoLocationViewModel: ObservableObject {
                     parentCity: city
                 )
             }
-            // Only keep unique POIs by name and coordinates
             var seen = Set<String>()
             let filtered = uniquePOIs.filter { poi in
                 let key = "\(poi.locationName)-\(poi.latitude)-\(poi.longitude)"
@@ -209,7 +149,6 @@ class GeoLocationViewModel: ObservableObject {
                 return true
             }
             presetPOIs = Array(filtered.prefix(15))
-            //presetPOIs = filtered
             print("🔍 Discovered preset POIs: \(presetPOIs.map { $0.locationName })")
         } catch {
             print("❌ Error discovering POIs: \(error.localizedDescription)")
@@ -217,8 +156,7 @@ class GeoLocationViewModel: ObservableObject {
             errorMessage = "Failed to discover places: \(error.localizedDescription)"
         }
     }
-    
-    // Manual search for POIs (filtered for landmarks and tourist places)
+
     func searchPOIs(query: String, in city: GeoLocationModel) async {
         guard !query.isEmpty else {
             searchResults = []
@@ -227,8 +165,6 @@ class GeoLocationViewModel: ObservableObject {
         isSearching = true
         let searchRequest = MKLocalSearch.Request()
         searchRequest.naturalLanguageQuery = query
-        
-        // Filter to show only landmarks, museums, and tourist attractions (Claude)
         searchRequest.pointOfInterestFilter = MKPointOfInterestFilter(including: [
             .museum,
             .nationalPark,
@@ -296,8 +232,7 @@ class GeoLocationViewModel: ObservableObject {
         }
         isSearching = false
     }
-    
-    // MARK: - Mark/unmark POIs (heart icon)
+ 
     func markPOI(_ poi: GeoLocationModel) {
         // If in preset, only mark if not already marked
         if presetPOIs.contains(where: { $0.id == poi.id }) {
@@ -316,8 +251,7 @@ class GeoLocationViewModel: ObservableObject {
         // Remove from markedPOIs, but do not remove from presetPOIs
         markedPOIs.removeAll(where: { $0.id == poi.id })
     }
-    
-    // MARK: - Helpers
+
     func isPOIMarked(_ poi: GeoLocationModel) -> Bool {
         return markedPOIs.contains(where: { $0.id == poi.id })
     }

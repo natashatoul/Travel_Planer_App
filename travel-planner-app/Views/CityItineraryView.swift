@@ -10,9 +10,6 @@ import MapKit
 import SwiftData
 import Combine
 
-//  USAGE: A list of POIs can be selected for a city
-//  Interactive map that user can save and remove POIs
-// Added for annotation views @Binding need for connection between child and parents. Child can even change somothing and parents will know about it
 struct PresetPOIAnnotation: View {
     let poi: GeoLocationModel
     @ObservedObject var viewModel: GeoLocationViewModel
@@ -44,7 +41,6 @@ struct PresetPOIAnnotation: View {
         }
 }
 
-// Annotation for saved POI - red heart
 struct MarkedPOIAnnotation: View {
     let poi: GeoLocationModel
 
@@ -62,7 +58,6 @@ struct MarkedPOIAnnotation: View {
     }
 }
 
-// Annotation for search results - blue star
 struct SearchResultPOIAnnotation: View {
     let poi: GeoLocationModel
     @ObservedObject var viewModel: GeoLocationViewModel
@@ -98,8 +93,6 @@ struct SearchResultPOIAnnotation: View {
         }
     }
 }
-
-// Main view
 
 struct CityItineraryView: View {
     @EnvironmentObject var controller: LocationController

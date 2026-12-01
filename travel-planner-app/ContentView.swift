@@ -10,8 +10,7 @@ import SwiftData
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
-    
-    //save location
+
     @EnvironmentObject var locationController: LocationController
     
     var body: some View {
@@ -30,15 +29,15 @@ struct ContentView: View {
                 Label("Search", systemImage: "magnifyingglass")
             }
             
-            // Tab 3: Budget Planner
+            // Tab 3: Travel Journal (подключи TravelNotesView, когда добавишь файлы заметок)
             NavigationStack {
-                SetBudgetView(controller: CalculatorController(modelContext: modelContext))
+                TravelNotesView(controller: NotesController(modelContext: modelContext))
             }
             .tabItem {
-                Label("Budget", systemImage: "sterlingsign")
+                Label("Journal", systemImage: "book.closed.fill")
             }
             
-            // Tab to my trip
+            // Tab 4: My Trips
             NavigationStack {
                 CityListView()
                     .environmentObject(locationController)
@@ -83,9 +82,9 @@ struct HomeView: View {
                 )
                 
                 FeatureCard(
-                    imageName: "budjet_planner",
-                    title: "Budget planner",
-                    description: "Take full control of your travel finances by planning budgets and tracking every expense easily."
+                    imageName: "discover_trips",
+                    title: "Travel journal",
+                    description: "Keep notes, ideas, and memories from every city you visit in one simple place."
                 )
             }
             .padding(.horizontal)
@@ -132,6 +131,5 @@ struct FeatureCard: View {
 
 #Preview {
     ContentView()
-        .modelContainer(for: [GeoLocationModel.self, CalculatorModel.self])
+        .modelContainer(for: [GeoLocationModel.self, TravelNoteModel.self])
 }
-

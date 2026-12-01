@@ -8,13 +8,6 @@
 import Foundation
 import SwiftData
 
-// USAGE: Main map search data structure
-// Parent - city child - POIs
-// One to many city to many POIs
-// One to one - POI to city
-
-// Enum for location type to avoid ambiguity
-// as location is used both as a city and point of interest
 enum LocationType: String, Codable, CaseIterable {
     case city
     case poi
@@ -32,11 +25,9 @@ class GeoLocationModel: Identifiable, Equatable {
     var wikipediaPageID: Int?
     var wikipediaTitle: String?
     var thumbnailURLString: String?
-    
-    // MARK: Add parent-child relationships - points of interest for a city
+
     @Relationship(inverse: \GeoLocationModel.pointsOfInterest)
     var parentCity: GeoLocationModel?
-    // Allows clean removal of all information associated with the POI if removed 
     @Relationship(deleteRule: .cascade)
     var pointsOfInterest: [GeoLocationModel] = []
     
@@ -48,7 +39,6 @@ class GeoLocationModel: Identifiable, Equatable {
         self.locationType = locationType
         self.parentCity = parentCity
         self.pointsOfInterest = []
-        // Added for wiki data
         self.wikipediaPageID = wikipediaPageID
         self.wikipediaTitle = wikipediaTitle
         self.thumbnailURLString = thumbnailURLString
