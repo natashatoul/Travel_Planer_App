@@ -3,7 +3,7 @@
 
 An iOS app for planning trips in one place: find cities and places of interest, check the weather and local info, and build a travel budget with live exchange rates.
 ## Screenshots
-<p align="center"> <img src="docs/screenshotrs/home.png" width="150" al t="Travel Planner home screen" /> <img src="docs/screenshotrs/about_Paris.png" width="150" alt="About Paris screen" /> <img src="docs/screenshotrs/fav_places.png" width="150" alt="Favorite places screen" /> <img src="docs/screenshotrs/Paris_favorite.png" width="150" alt="City favorite places screen" /> <img src="docs/screenshotrs/search.png" width="150" alt="Search screen" /> </p>
+<p align="center"> <img src="docs/screenshotrs/home.png" width="150" al t="Travel Planner home screen" /> <img src="docs/screenshotrs/about_Paris.png" width="150" alt="About Paris screen" /> <img src="docs/screenshotrs/fav_places.png" width="150" alt="Favorite places screen" /> <img src="docs/screenshotrs/Paris_favorite.png" width="150" alt="City favorite places screen" /> <img src="docs/screenshotrs/search.png" width="150" alt="Search screen" /> <img src="docs/screenshotrs/notebook.png" width="150" alt="Notebook screen" /> </p>
 
 
 ## Features
