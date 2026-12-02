@@ -1,11 +1,12 @@
 
 # Travel Planner App
 
-An iOS app for planning trips in one place: find cities and places of interest, check the weather and local info, and build a travel budget with live exchange rates.
+An iOS app for planning trips and recording memories in one place: find cities and places of interest, check weather and local info, and keep a travel journal with photos.
+
+
 ## Screenshots
-<p align="center"> <img src="docs/screenshotrs/home.png" width="150" al t="Travel Planner home screen" /> <img src="docs/screenshotrs/about_Paris.png" width="150" alt="About Paris screen" /> <img src="docs/screenshotrs/fav_places.png" width="150" alt="Favorite places screen" /> <img src="docs/screenshotrs/Paris_favorite.png" width="150" alt="City favorite places screen" /> <img src="docs/screenshotrs/search.png" width="150" alt="Search screen" /> <img src="docs/screenshotrs/notebook.png" width="150" alt="Notebook screen" /> </p>
-
-
+<p align="center"> <img src="docs/screenshots/home.png" width="150" al t="Travel Planner home screen" /> <img src="docs/screenshots/about_Paris.png" width="150" alt="About Paris screen" /> <img src="docs/screenshots/fav_places.png" width="150" alt="Favorite places screen" /> <img src="docs/screenshots/Paris_favorite.png" width="150" alt="City favorite places screen" /> <img src="docs/screenshots/search.png" width="150" alt="Search screen" /> <img src="docs/screenshots/notebook.png" width="150" alt="Notebook screen" /> </p>
+ 
 ## Features
 Find and save cities
 Search for any city worldwide on the map (MapKit)
@@ -26,8 +27,9 @@ Enter flights, hotel per night, entry tickets, food and travel, days and people
 Pick a currency and fetch the live rate against GBP
 Save several budget quotes and review or delete them later
 
-Persistence
-Saved cities, places and budgets are stored on the device with SwiftData
+Travel Journal
+Write and edit notes with optional photos stored on disk, organize entries by category (*Journal*, *Ideas*, *Food*, *Important*), pin important notes to the top, and search across notes or cities.
+
 ## Tech stack
 Area	       Technology
 UI	                SwiftUI, MapKit
