@@ -14,7 +14,7 @@ Save cities to My Trips with a heart and remove them again
 Plan a city trip
 Discover suggested places of interest around the city
 Search for specific landmarks, museums and parks
-Save places to a per-city itinerary and view them as a list
+Save places to each city's list and view them as a list
 
 About the city
 Photo, local time and short summary from Wikipedia

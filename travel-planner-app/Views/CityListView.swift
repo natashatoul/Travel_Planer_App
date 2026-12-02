@@ -29,7 +29,7 @@ struct CityListView:View {
                 List {
                     ForEach(cities) { location in
                         NavigationLink {
-                            CityItineraryView(city: location, controller: controller)
+                            CityPlacesView(city: location, controller: controller)
                         } label: {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {

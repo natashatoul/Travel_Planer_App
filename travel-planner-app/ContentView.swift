@@ -9,47 +9,32 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-
     @EnvironmentObject var locationController: LocationController
-    
+    @EnvironmentObject var notesController: NotesController
+
     var body: some View {
         TabView {
-            // Tab 1: Home
             HomeView()
-                .tabItem {
-                    Label("Home", systemImage: "house.fill")
-                }
-            
-            // Tab 2: Search POIs
+                .tabItem { Label("Home", systemImage: "house.fill") }
+
             NavigationStack {
-                SearchPOIsView(controller: LocationController(modelContext: modelContext))
+                SearchPOIsView(controller: locationController)
             }
-            .tabItem {
-                Label("Search", systemImage: "magnifyingglass")
-            }
-            
-            // Tab 3: Travel Journal (подключи TravelNotesView, когда добавишь файлы заметок)
+            .tabItem { Label("Search", systemImage: "magnifyingglass") }
+
             NavigationStack {
-                TravelNotesView(controller: NotesController(modelContext: modelContext))
+                TravelNotesView(controller: notesController)
             }
-            .tabItem {
-                Label("Journal", systemImage: "book.closed.fill")
-            }
-            
-            // Tab 4: My Trips
+            .tabItem { Label("Journal", systemImage: "book.closed.fill") }
+
             NavigationStack {
                 CityListView()
-                    .environmentObject(locationController)
             }
-            .tabItem {
-                Label("My Trips", systemImage: "heart.fill")
-            }
+            .tabItem { Label("My Trips", systemImage: "heart.fill") }
         }
     }
 }
 
-// MARK: Home View
 struct HomeView: View {
     
     @State private var animate = false
@@ -73,7 +58,7 @@ struct HomeView: View {
             .padding(.horizontal)
             Spacer()
             
-            // Cards
+            
             VStack(alignment: .leading, spacing: 12) {
                 FeatureCard(
                     imageName: "discover_trips",

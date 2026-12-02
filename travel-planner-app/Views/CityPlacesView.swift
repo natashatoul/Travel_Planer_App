@@ -1,5 +1,5 @@
 //
-//  CityItineraryView.swift
+//  CityPlacesView.swift
 //  travel-nomads-app
 //
 //  Created by Natalia Kiriachek on 10/04/2026.
@@ -94,7 +94,7 @@ struct SearchResultPOIAnnotation: View {
     }
 }
 
-struct CityItineraryView: View {
+struct CityPlacesView: View {
     @EnvironmentObject var controller: LocationController
     @StateObject private var viewModel: GeoLocationViewModel
     // local state vars
@@ -389,10 +389,10 @@ struct CityItineraryView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink {
-                        SavedItinerariesView(city: city)
+                        SavedPlacesView(city: city)
                             .environmentObject(controller)
                     } label: {
-                        Text("My saved itinerary")
+                        Text("My saved places")
                     }
                 }
             }
@@ -410,7 +410,7 @@ struct CityItineraryView: View {
                             Image(systemName: "checkmark.seal.fill")
                                 .foregroundColor(.green)
                             Text(savedPOIName).bold().foregroundColor(.white)
-                            Text(" saved to itinerary!").foregroundColor(.white)
+                            Text(" saved to places!").foregroundColor(.white)
                         }
                         .padding(.vertical, 12)
                         .padding(.horizontal, 20)
@@ -488,7 +488,7 @@ struct CityItineraryView: View {
         
         // The preview will use the controller, data-container passed from root
         NavigationStack {
-            CityItineraryView(city: city, controller: locationController)
+            CityPlacesView(city: city, controller: locationController)
                 .environmentObject(controller)
         }
         .modelContainer(container)

@@ -1,5 +1,5 @@
 //
-//  SavedItinerariesView.swift
+//  SavedPlacesView.swift
 //  travel-nomads-app
 //
 //  Created by Natalia Kiriachek on 10/04/2026.
@@ -11,7 +11,7 @@ import MapKit
 
 // USAGE: Display saved POIs for a specific city as a simple list (no map - due to resource memory logjams)
 
-struct SavedItinerariesView: View {
+struct SavedPlacesView: View {
     @EnvironmentObject var controller: LocationController
     var city: GeoLocationModel
     
@@ -70,7 +70,7 @@ struct SavedItinerariesView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
-        .navigationTitle("\(city.locationName) Itinerary")
+        .navigationTitle("Places in \(city.locationName)")
     }
 }
 
@@ -81,7 +81,7 @@ struct SavedItinerariesView: View {
     let city = GeoLocationModel(locationName: "Paris", latitude: 48.8566, longitude: 2.3522)
     
     NavigationStack {
-        SavedItinerariesView(city: city)
+        SavedPlacesView(city: city)
             .environmentObject(controller)
     }
     .modelContainer(container)
