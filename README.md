@@ -5,7 +5,7 @@ An iOS app for planning trips and recording memories in one place: find cities a
 
 
 ## Screenshots
-<p align="center"> <img src="docs/screenshots/home.png" width="150" al t="Travel Planner home screen" /> <img src="docs/screenshots/about_Paris.png" width="150" alt="About Paris screen" /> <img src="docs/screenshots/fav_places.png" width="150" alt="Favorite places screen" /> <img src="docs/screenshots/Paris_favorite.png" width="150" alt="City favorite places screen" /> <img src="docs/screenshots/search.png" width="150" alt="Search screen" /> <img src="docs/screenshots/notebook.png" width="150" alt="Notebook screen" /> </p>
+<p align="center"> <img src="docs/screenshots/home.png" width="120" al t="Travel Planner home screen" /> <img src="docs/screenshots/about_Paris.png" width="120" alt="About Paris screen" /> <img src="docs/screenshots/fav_places.png" width="120" alt="Favorite places screen" /> <img src="docs/screenshots/Paris_favorite.png" width="120" alt="City favorite places screen" /> <img src="docs/screenshots/search.png" width="120" alt="Search screen" /> <img src="docs/screenshots/notebook.png" width="120" alt="Notebook screen" /> </p>
  
 ## Features
 Find and save cities
