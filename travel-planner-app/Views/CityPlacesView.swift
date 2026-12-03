@@ -187,7 +187,7 @@ struct CityPlacesView: View {
                     .font(.system(size: 20))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)
-                    .background(Color.green.opacity(0.1))
+                    .background(Color.blue.opacity(0.60))
                     .cornerRadius(8)
             }
             .buttonStyle(.plain)
@@ -361,10 +361,7 @@ struct CityPlacesView: View {
             }
             .padding(.bottom, 8)
     }
-    
-    
-    // MARK: - Body
-                
+
     var body: some View {
         ZStack {
             ScrollView {
@@ -400,9 +397,7 @@ struct CityPlacesView: View {
                 await viewModel.discoverPOIs(for: city)
                 viewModel.reloadCurrentCityPOIs(for: city)
             }
-            
-                
-                // MARK: Toasts (Success)
+
                 if showSaveToast {
                     VStack {
                         Spacer()
@@ -443,7 +438,7 @@ struct CityPlacesView: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                     .animation(.easeOut(duration: 0.3), value: showFailToast)
                 }
-            } // end outer ZStack
+            }
         }
         
         func zoomIn() {
@@ -472,11 +467,7 @@ struct CityPlacesView: View {
             }
         }
     }
-    
-    //  NOTE: There may be a duplication of controller set up in the body
-    //  And preview - redundancy issue is not a runtime/compiletime issue
-    //  TODO: Clean up preview
-    
+ 
     #Preview {
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
         let container = try! ModelContainer(for: GeoLocationModel.self, configurations: config)

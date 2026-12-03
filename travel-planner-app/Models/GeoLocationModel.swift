@@ -20,28 +20,25 @@ class GeoLocationModel: Identifiable, Equatable {
     var latitude: Double
     var longitude: Double
     var locationType: LocationType //enum removes ambiguity and ensures type safety
-    
-    // Wikipedia metadata
-    var wikipediaPageID: Int?
-    var wikipediaTitle: String?
+    var isUserSaved: Bool?
     var thumbnailURLString: String?
 
     @Relationship(inverse: \GeoLocationModel.pointsOfInterest)
     var parentCity: GeoLocationModel?
+    // Allows clean removal of all information associated with the POI if removed
     @Relationship(deleteRule: .cascade)
     var pointsOfInterest: [GeoLocationModel] = []
     
-    init(id: UUID = UUID(), locationName: String, latitude: Double, longitude: Double, locationType: LocationType = .city, parentCity: GeoLocationModel? = nil, wikipediaPageID: Int? = nil, wikipediaTitle: String? = nil, thumbnailURLString: String? = nil) {
+    init(id: UUID = UUID(), locationName: String, latitude: Double, longitude: Double, locationType: LocationType = .city, parentCity: GeoLocationModel? = nil, isUserSaved: Bool? = nil, thumbnailURLString: String? = nil) {
         self.id = id
         self.locationName = locationName
         self.latitude = latitude
         self.longitude = longitude
         self.locationType = locationType
+        self.isUserSaved = isUserSaved
+        self.thumbnailURLString = thumbnailURLString
         self.parentCity = parentCity
         self.pointsOfInterest = []
-        self.wikipediaPageID = wikipediaPageID
-        self.wikipediaTitle = wikipediaTitle
-        self.thumbnailURLString = thumbnailURLString
     }
 }
 

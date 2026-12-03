@@ -106,7 +106,7 @@ class GeoLocationViewModel: ObservableObject {
     }
 
     func savePOI(_ poi: GeoLocationModel, underCity city: GeoLocationModel) {
-        controller.saveLocation(poi)
+        controller.savePOI(poi, underCity: city)
         reloadCurrentCityPOIs(for: city)
     }
 
@@ -138,7 +138,7 @@ class GeoLocationViewModel: ObservableObject {
                     latitude: coordinate.latitude,
                     longitude: coordinate.longitude,
                     locationType: .poi,
-                    parentCity: city
+                    parentCity: nil
                 )
             }
             var seen = Set<String>()
@@ -210,7 +210,7 @@ class GeoLocationViewModel: ObservableObject {
                     latitude: coordinate.latitude,
                     longitude: coordinate.longitude,
                     locationType: .poi,
-                    parentCity: city
+                    parentCity: nil
                 )
                 let key = "\(poi.locationName)-\(poi.latitude)-\(poi.longitude)"
                 // Exclude if already saved in database
