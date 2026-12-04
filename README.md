@@ -62,6 +62,8 @@ travel-planner-app/
   ViewModels/              State and business logic for each screen
   Views/                   SwiftUI screens
   ContentView.swift        Tab bar and home screen
+travel-planner-appTests/
+  travel_planner_appTests/
 ```
 
 ## Getting started
