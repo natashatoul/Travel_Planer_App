@@ -132,48 +132,7 @@ class LocationController: ObservableObject {
         saveContext()
     }
     
-    func savePOIWithFeedback(_ poi: GeoLocationModel, underCity city: GeoLocationModel) -> Bool {
-        guard poi.locationType == .poi else {
-            print("[DEBUG] savePOIWithFeedback: Invalid POI type")
-            return false
-        }
-
-        guard let modelContext = modelContext else {
-            print("[DEBUG] savePOIWithFeedback: No model context available")
-            return false
-        }
-
-        let persistedCity = savedCities.first(where: { $0.id == city.id })
-            ?? savedCities.first(where: { normalizedCityName($0.locationName) == normalizedCityName(city.locationName) })
-
-        guard let parentCity = persistedCity else {
-            print("[DEBUG] savePOIWithFeedback: City '\(city.locationName)' not found in saved cities")
-            return false
-        }
-
-        let poiToSave = GeoLocationModel(
-            locationName: poi.locationName,
-            latitude: poi.latitude,
-            longitude: poi.longitude,
-            locationType: .poi,
-            parentCity: parentCity,
-            isUserSaved: true
-        )
-
-        if isDuplicate(poiToSave) {
-            print("[DEBUG] savePOIWithFeedback: POI '\(poi.locationName)' already saved")
-            return false
-        }
-
-        modelContext.insert(poiToSave)
-        savedLocations.append(poiToSave)
-        saveContext()
-        
-        print(" POI '\(poi.locationName)' saved successfully")
-        return true
-    }
     
-
     func isSaved(_ location: GeoLocationModel) -> Bool {
         return isDuplicate(location)
     }
