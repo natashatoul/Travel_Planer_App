@@ -9,7 +9,7 @@ import SwiftUI
 import SwiftData
 
 @main
-struct travel_nomads_appApp: App {
+struct travel_planner_app: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             GeoLocationModel.self,
