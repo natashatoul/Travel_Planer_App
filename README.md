@@ -48,6 +48,7 @@ An iOS app for planning trips and recording memories in one place: find cities a
 | Concurrency | async/await, `@MainActor` |
 | Networking | URLSession, Codable |
 | APIs | OpenWeatherMap, Wikipedia REST, Open Exchange Rates, MapKit Local Search |
+| Swift Test | Run the unit tests with ⌘U in Xcode|
 
 ## Project structure
 
